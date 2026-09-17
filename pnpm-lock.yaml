@@ -164,6 +164,9 @@ settings:
 
 catalogs:
   default:
+    '@thaz/typescript-config':
+      specifier: 1.0.0-rc.3
+      version: 1.0.0-rc.3
     '@types/node':
       specifier: 24.13.4
       version: 24.13.4
@@ -188,8 +191,8 @@ importers:
   .:
     devDependencies:
       '@thaz/typescript-config':
-        specifier: file:/home/maethron/codingProjects/thazCollective/typescript-config/thaz-typescript-config-1.0.0-rc.3.tgz
-        version: file:../typescript-config/thaz-typescript-config-1.0.0-rc.3.tgz(typescript@6.0.3)
+        specifier: 'catalog:'
+        version: 1.0.0-rc.3(typescript@6.0.3)
       '@types/node':
         specifier: 'catalog:'
         version: 24.13.4
@@ -530,9 +533,8 @@ packages:
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
 
-  '@thaz/typescript-config@file:../typescript-config/thaz-typescript-config-1.0.0-rc.3.tgz':
-    resolution: {integrity: sha512-1lUDbZO7t5gki2HNshHk2DhN0kJIWnZbvglvRBMLYaypyLJqQpD3VaqUMq0MoHNq0+JLP4ZVbP3Q6PA2Dg4x7A==, tarball: file:../typescript-config/thaz-typescript-config-1.0.0-rc.3.tgz}
-    version: 1.0.0-rc.3
+  '@thaz/typescript-config@1.0.0-rc.3':
+    resolution: {integrity: sha512-1lUDbZO7t5gki2HNshHk2DhN0kJIWnZbvglvRBMLYaypyLJqQpD3VaqUMq0MoHNq0+JLP4ZVbP3Q6PA2Dg4x7A==}
     peerDependencies:
       typescript: ^6.0.0 || ^7.0.0
 
@@ -1349,7 +1351,7 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
 
-  '@thaz/typescript-config@file:../typescript-config/thaz-typescript-config-1.0.0-rc.3.tgz(typescript@6.0.3)':
+  '@thaz/typescript-config@1.0.0-rc.3(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
 
