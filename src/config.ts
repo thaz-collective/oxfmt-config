@@ -124,6 +124,10 @@ export const oxfmtConfig: OxfmtConfig = {
 
     'pnpm-lock.yaml',
 
+    '**/.content-collections/**',
+
+    '**/project.inlang/**',
+
     '**/route-tree.gen.ts',
   ],
 
