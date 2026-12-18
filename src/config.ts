@@ -124,7 +124,7 @@ export const oxfmtConfig: OxfmtConfig = {
 
     'pnpm-lock.yaml',
 
-    'route-tree.gen.ts',
+    '**/route-tree.gen.ts',
   ],
 
   sortPackageJson: true,
