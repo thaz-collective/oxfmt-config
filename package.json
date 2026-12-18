@@ -1,6 +1,6 @@
 {
   "name": "@thaz/oxfmt-config",
-  "version": "1.0.0-rc.4",
+  "version": "1.0.0-rc.5",
   "description": "Oxfmt configuration for applications and libraries in the thaz collective namespace",
   "keywords": [
     "config",
