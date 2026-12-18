@@ -24,7 +24,9 @@ export default defineConfig({
   // https://viteplus.dev/guide/pack
   pack: {
     dts: {
-      build: true,
+      tsc: {
+        build: true,
+      },
     },
     outputOptions: {
       preserveModules: true,

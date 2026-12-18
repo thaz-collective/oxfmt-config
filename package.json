@@ -34,12 +34,13 @@
     "tag": "latest"
   },
   "scripts": {
+    "build": "vp pack",
     "check": "vp check",
     "check:fix": "vp check --fix",
     "format": "vp fmt",
     "format:check": "vp fmt --check",
     "postinstall": "vp config",
-    "prepack": "vp run build",
+    "prepack": "vpr build",
     "taze": "vpx taze@latest -Ilwr --maturity-period 3",
     "taze:major": "vpx taze@latest major -Ilwr --maturity-period 3",
     "taze:minor": "vpx taze@latest minor -Ilwr --maturity-period 3",
