@@ -1,4 +1,4 @@
-import { defineConfig } from 'oxfmt';
+import type { CustomGroupItemConfig, OxfmtConfig } from 'oxfmt';
 
 /**
  * Import-sorting pattern group for the `oxfmt` package.
@@ -6,7 +6,7 @@ import { defineConfig } from 'oxfmt';
 export const oxFmtConfigPatterns = {
   elementNamePattern: ['oxfmt'],
   groupName: 'oxfmt',
-};
+} satisfies CustomGroupItemConfig;
 
 /**
  * Import-sorting pattern group for `oxlint` and `oxlint-tsgolint`.
@@ -14,7 +14,7 @@ export const oxFmtConfigPatterns = {
 export const oxLintConfigPatterns = {
   elementNamePattern: ['oxlint', 'oxlint-tsgolint'],
   groupName: 'oxlint',
-};
+} satisfies CustomGroupItemConfig;
 
 /**
  * Import-sorting pattern group for bundler packages (tsdown, rolldown, rollup).
@@ -22,6 +22,7 @@ export const oxLintConfigPatterns = {
 export const bundlingConfigPatterns = {
   elementNamePattern: [
     'tsdown',
+    'tsdown/**',
     'rolldown',
     'rolldown/**',
     'rolldown-**',
@@ -34,39 +35,39 @@ export const bundlingConfigPatterns = {
     '**/rollup',
   ],
   groupName: 'bundling',
-};
+} satisfies CustomGroupItemConfig;
 
 /**
  * Import-sorting pattern group for Vite+ and related packages
  */
 export const vitePlusConfigPatterns = {
   elementNamePattern: ['vite-plus', 'vite-plus/**', 'vite-plus-**'],
-  groupName: 'vitePlus',
-};
+  groupName: 'vite-plus',
+} satisfies CustomGroupItemConfig;
 
 /**
  * Import-sorting pattern group for Vite and related packages
  */
 export const viteConfigPatterns = {
-  elementNamePattern: ['vite', 'vite/**', 'vite-**', '**/vite', '**-vite', '@vite/**', '@vitejs/**'],
+  elementNamePattern: ['vite', 'vite/**', 'vite-**', '**-vite', '**/vite', '@vite/**', '@vitejs/**'],
   groupName: 'vite',
-};
+} satisfies CustomGroupItemConfig;
 
 /**
  * Import-sorting pattern group for Vitest and related packages
  */
 export const vitestConfigPatterns = {
-  elementNamePattern: ['vitest', 'vitest/**', 'vitest-**', '**/vitest', '**-vitest', '@vitest/**', '@vitestjs/**'],
-  groupName: 'vite',
-};
+  elementNamePattern: ['vitest', 'vitest/**', 'vitest-**', '**-vitest', '**/vitest', '@vitest/**', '@vitestjs/**'],
+  groupName: 'vitest',
+} satisfies CustomGroupItemConfig;
 
 /**
  * Import-sorting pattern group for `react` and `react-dom`.
  */
 export const reactConfigPatterns = {
-  elementNamePattern: ['react', 'react-dom'],
+  elementNamePattern: ['react', 'react/**', 'react-dom', 'react-dom/**'],
   groupName: 'react',
-};
+} satisfies CustomGroupItemConfig;
 
 /**
  * Import-sorting pattern group for `@tanstack/*` packages.
@@ -74,7 +75,7 @@ export const reactConfigPatterns = {
 export const tanstackConfigPatterns = {
   elementNamePattern: ['@tanstack/**'],
   groupName: 'tanstack',
-};
+} satisfies CustomGroupItemConfig;
 
 /**
  * Import-sorting pattern group for `@thaz/*` packages.
@@ -82,12 +83,12 @@ export const tanstackConfigPatterns = {
 export const thazConfigPatterns = {
   elementNamePattern: ['@thaz/**'],
   groupName: 'thaz',
-};
+} satisfies CustomGroupItemConfig;
 
 /**
  * Shared Oxfmt configuration for thaz-collective projects: formatting style plus import sort order/grouping.
  */
-export const oxfmtConfig = defineConfig({
+export const oxfmtConfig: OxfmtConfig = {
   // These values can clash with editorconfig so keep in sync
   endOfLine: 'lf',
   printWidth: 120,
@@ -189,6 +190,7 @@ export const oxfmtConfig = defineConfig({
         groupName: `type-${thazConfigPatterns.groupName}`,
       },
     ],
+
     groups: [
       ['type-builtin'],
       ['builtin'],
@@ -204,12 +206,12 @@ export const oxfmtConfig = defineConfig({
 
       [`type-${vitePlusConfigPatterns.groupName}`],
       [vitePlusConfigPatterns.groupName],
+      [`type-${bundlingConfigPatterns.groupName}`],
+      [bundlingConfigPatterns.groupName],
       [`type-${viteConfigPatterns.groupName}`],
       [viteConfigPatterns.groupName],
       [`type-${vitestConfigPatterns.groupName}`],
       [vitestConfigPatterns.groupName],
-      [`type-${bundlingConfigPatterns.groupName}`],
-      [bundlingConfigPatterns.groupName],
 
       { newlinesBetween: true },
 
@@ -250,4 +252,4 @@ export const oxfmtConfig = defineConfig({
       ['unknown'],
     ],
   },
-});
+};

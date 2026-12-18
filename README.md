@@ -16,6 +16,7 @@ The purpose of this project is to have a common starting point for formatting co
 
   ```ts
   import { defineConfig } from 'vite-plus';
+
   import { oxfmtConfig } from '@thaz/oxfmt-config';
 
   export default defineConfig({

@@ -34,6 +34,11 @@
     "tag": "latest"
   },
   "scripts": {
+    "check": "vp check",
+    "check:fix": "vp check --fix",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "postinstall": "vp config",
     "prepack": "vp run build",
     "taze": "vpx taze@latest -Ilwr --maturity-period 3",
     "taze:major": "vpx taze@latest major -Ilwr --maturity-period 3",
@@ -45,23 +50,21 @@
     "@types/node": "catalog:",
     "oxfmt": "catalog:",
     "typescript": "catalog:",
-    "vite": "catalog:",
-    "vite-plugin-externalize-deps": "catalog:",
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
-    "oxfmt": "^0.67.0"
+    "oxfmt": "^0.83.0"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.4.1",
+      "version": "12.29.0",
       "onFail": "download"
     },
     "runtime": [
       {
         "name": "node",
-        "version": "24.21.0",
+        "version": "26.15.0",
         "onFail": "warn"
       }
     ]

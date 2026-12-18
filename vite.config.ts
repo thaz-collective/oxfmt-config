@@ -1,33 +1,27 @@
 import { defineConfig } from 'vite-plus';
-import { externalizeDeps } from 'vite-plugin-externalize-deps';
 
 import { oxfmtConfig } from './src/config';
 
+// https://viteplus.dev/config/
 export default defineConfig({
+  // https://viteplus.dev/guide/commit-hooks
+  // https://viteplus.dev/config/staged
   staged: {
-    '*.{js,ts,tsx}': 'vp check --fix',
+    '*': 'vpr check:fix --no-error-on-unmatched-pattern',
   },
+
+  // https://viteplus.dev/config/run
+  // https://viteplus.dev/guide/run
   run: {
-    cache: {
-      scripts: false,
-      tasks: true,
-    },
-    tasks: {
-      build: {
-        command: 'vp pack',
-      },
-      check: {
-        command: 'vp check',
-      },
-      fmt: {
-        command: 'vp fmt',
-      },
-    },
+    cache: true,
   },
+
   resolve: {
     tsconfigPaths: true,
   },
-  plugins: [externalizeDeps()],
+
+  // https://viteplus.dev/config/pack
+  // https://viteplus.dev/guide/pack
   pack: {
     dts: {
       build: true,
@@ -47,7 +41,15 @@ export default defineConfig({
       },
     },
   },
+
+  // https://viteplus.dev/guide/check
+  // https://viteplus.dev/config/fmt
+  // https://viteplus.dev/guide/fmt
   fmt: oxfmtConfig,
+
+  // https://viteplus.dev/guide/check
+  // https://viteplus.dev/config/lint
+  // https://viteplus.dev/guide/lint
   lint: {
     options: {
       typeAware: true,
